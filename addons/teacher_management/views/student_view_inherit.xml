@@ -1,0 +1,19 @@
+<odoo>
+
+    <record id="view_student_form_teacher" model="ir.ui.view">
+        <field name="name">student.form.teacher</field>
+        <field name="model">school.student</field>
+
+        <field name="inherit_id" ref="school_management.view_student_form"/>
+
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='subject_ids']" position="after">
+                <field name="teacher_id"
+                       domain="[('subject_id','in',subject_ids)]"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

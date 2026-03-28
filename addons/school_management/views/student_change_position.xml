@@ -1,0 +1,22 @@
+<odoo>
+
+    <record id="view_student_form_change_position" model="ir.ui.view">
+        <field name="name">school.student.form.change.position</field>
+        <field name="model">school.student</field>
+
+        <field name="inherit_id" ref="school_management.view_student_form"/>
+
+        <field name="arch" type="xml">
+
+            <!-- 1. xóa vị trí cũ -->
+            <xpath expr="//field[@name='student_code']" position="replace"/>
+
+            <!-- 2. thêm trước name -->
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="student_code"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
